@@ -17,10 +17,10 @@ function execBuild(done, args = '') {
   const path = require('path');
   const childProcess = require('child_process');
   // increase maxbuffer to address out of memory exception when running certain tasks
-  const scriptPath = path.resolve(__dirname, '../../build.sh');
-  const baseDir = path.resolve(__dirname, '../..');
-  if (!scriptPath.startsWith(baseDir + path.sep)) {
+  const basePath = path.resolve(__dirname, '..', '..');
+  const scriptPath = path.resolve(basePath, 'build.sh');
+  if (!scriptPath.startsWith(basePath + path.sep)) {
     throw new Error('Invalid path');
   }
-  childProcess.execFile(scriptPath, args ? args.trim().split(/\s+/).filter(Boolean) : [], {maxBuffer: 300 * 1024}, done);
+  childProcess.execFile(scriptPath, args.trim() ? args.trim().split(/\s+/) : [], {maxBuffer: 300 * 1024}, done);
 }
