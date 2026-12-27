@@ -96,7 +96,14 @@ export class BuildCleaner {
 
     // Try removing hidden dirs.
     toRemove.
-      map(num => path.join(this.buildsDir, HIDDEN_DIR_PREFIX + String(num))).
+      map(num => {
+        const base = path.resolve(this.buildsDir);
+        const dir = path.resolve(base, HIDDEN_DIR_PREFIX + String(num));
+        if (!dir.startsWith(base + path.sep) && dir !== base) {
+          throw new Error('Invalid path: escapes builds directory');
+        }
+        return dir;
+      }).
       forEach(dir => this.removeDir(dir));
   }
 
